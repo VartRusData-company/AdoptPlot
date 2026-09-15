@@ -175,7 +175,7 @@ class AdoptPlot:
 
     def plot_equation(self):
         try:
-            def has_odz(expr, var):
+            def has_odz(expr, var1, var2):
                 """
                 Проверяет, есть ли у выражения ограничения на область допустимых значений (ОДЗ).
                 Если есть - лучше рисовать через plot_implicit.
@@ -187,7 +187,7 @@ class AdoptPlot:
 
                 # 2. Проверяем, есть ли переменная в знаменателе (деление на ноль)
                 numer, denom = expr.as_numer_denom()
-                if var in denom.free_symbols:
+                if var1 in denom.free_symbols or var2 in denom.free_symbols:
                     return True
 
                 return False
@@ -249,7 +249,7 @@ class AdoptPlot:
                 event.canvas.draw_idle()
 
             # === 2. Увеличиваем разрешение для гладкости (было 500, стало 1000) ===
-            if self.lib == 'implicit' or (has_odz(expr, var1) and self.lib is None):
+            if self.lib == 'implicit' or (has_odz(expr, var1, var2) and self.lib is None):
                 from sympy.plotting import plot_implicit
                 self.current_engine = 'implicit'
                 if isinstance(self.limit, (int, float)):
