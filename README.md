@@ -42,7 +42,7 @@ plot = AdoptPlot("y = 1/x", show=False)
 plot.ax.set_xlim(-10, 10)  # Change X-axis limits
 plot.save("my_plot.png", dpi=300)# Save to file
 ```
-[![my_plot.png](https://s6.iimage.su/s/06/g81ZrIAx4tGB8TvoKr0Rzd13wLuOoqnIAoEzBQVBz.png)]($y=1/x$)
+[![my_plot.png](https://github.com/VartRusData-company/AdoptPlot/blob/master/my_plot.png)]($y=1/x$)
 ```python
 from adopt_plot import AdoptPlot
 
